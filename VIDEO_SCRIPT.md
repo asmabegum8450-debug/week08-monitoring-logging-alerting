@@ -1,0 +1,5 @@
+# Recording guide (approximately 6 minutes including live demonstrations)
+0:00–1:30: Show README and app.py. Explain JSON logging, request IDs, route-template metric labels, histogram buckets and the sustained error-rate rule. Explain that raw paths and unique IDs would create unbounded metric cardinality if used as labels; show they are excluded in this implementation.
+1:30–3:00: Open the fast and slow endpoints. Show JSON logs and distinct request IDs. Open /metrics, explain counters, histogram and active gauge. Open Prometheus targets and verify UP.
+3:00–5:15: Open DevTools Network, trigger fast and error requests and show 200 and 500. Show the error stack trace in logs. Open Prometheus alerts, start the synthetic error loop from README, refresh to show PENDING then FIRING. Show the error-rate query graph. Explain the 30-second hold and minimum traffic guard while waiting.
+5:15–6:30: Explain why symptom-based alerting avoids alert fatigue. Explain how correlation IDs help investigate failures, and how p95/p99 reveal slow requests that averages hide. Stop the loop and conclude. Keep webcam visible throughout. Only claim checks actually observed.

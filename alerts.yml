@@ -1,0 +1,11 @@
+groups:
+  - name: application
+    rules:
+      - alert: HighErrorRate
+        expr: (sum(rate(http_requests_total{status=~"5.."}[1m])) / sum(rate(http_requests_total[1m]))) > 0.05 and sum(increase(http_requests_total[1m])) >= 10
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: HTTP error rate exceeds 5%
+          description: Inspect correlated application error logs and recent deployments.
